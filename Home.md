@@ -5,4 +5,4 @@ Limelight is a php application for parsing and analysing Japanese language text.
   
 ## Get Started
  - [Install Limelight](https://github.com/nihongodera/limelight/wiki/Installation)
- - [Laravel Support](https://github.com/nihongodera/limelight/wiki/Laravel)
+ - [Laravel Support](https://github.com/nihongodera/limelight/wiki/Laravel-Support)
