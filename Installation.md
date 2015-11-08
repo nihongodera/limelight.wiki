@@ -1,6 +1,9 @@
-# Installation
+### Contents
+  - [Install Mecab](#install-mecab)
+  - [Install php-mecab](#install-php-mecab)
+  - [Install Limelight](#install-limelight)
 
-## 1. Install Mecab
+### Install Mecab
 Before using Limelight, you must install MeCab and its dictionary files.  Linux users can find MeCab in their distributions repositories.  
 For Ubuntu/Debian users:
 ```
@@ -12,7 +15,7 @@ Windows users can download the [installer](https://mecab.googlecode.com/files/me
 
 Additional info can be found [here](https://github.com/nihongodera/php-mecab-documentation#install-mecab).
 
-## 2. Install php-mecab
+### Install php-mecab
 The package [php-mecab](https://github.com/rsky/php-mecab) provides MeCab bindings for php.
 Linux and Mac users can try [this](https://github.com/nihongodera/php-mecab-documentation/blob/master/install-php-mecab.sh) installation script.
 ```
@@ -22,9 +25,16 @@ If it doesn't work, see [here](https://github.com/nihongodera/php-mecab-document
 
 Windows users can install php-mecab like any other php extension.  Check the [php documentation](http://php.net/manual/en/install.windows.extensions.php) for details.
 
-## 3. Install Limelight
+### Install Limelight
 Once MeCab and php-mecab are installed and working, install Limelight through composer.
 ```
 composer require nihongodera/limelight
 ```
-Copy the .env.example file to a file called .env.  If your MeCab installation requires a dictionary directory to initialize, set DIC_DIRECTORY to the full path of your dictionary directory.  Otherwise, leave it as it is.
+If your MeCab installation requires a dictionary directory to initialize, set it in config.php in the Binding Options section.
+```php
+'options' => [
+    'PhpMecab' => [
+        // '-d' => 'path/to/your/dic/directory'
+    ]
+]
+```
