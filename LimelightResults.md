@@ -36,7 +36,7 @@ $results = $limelight->parse('メキシコ料理ではライムを使うこと�
   - [__toString()](#__tostring)
 
 #### Basic Methods
-All methods follow the same general syntax.
+All basic methods follow the same general syntax.
 ```php
 /**
  * Get properties for entire text.
