@@ -1,22 +1,22 @@
-### Contents
+#### Contents
   - [Initialize limelight](#initialize-limelight)
   - [Parse Text](#parse-text)
   - [Get Results](#get-results)
 
-### Initialize Limelight
+#### Initialize Limelight
 Make a new instance of Limelight\Limelight.  Limelight takes no arguments.
 ```php
 $limelight = new Limelight();
 ```
 
-### Parse Text
+#### Parse Text
 Use the parse() method on the Limelight object to parse Japanese text.
 ```php
 $results = $limelight->parse('庭でライムを育てています。');
 ```
 The returned object is an instance of Limelight\Classes\LimelightResults.
 
-### Get Results
+#### Get Results
 Get results for the entire text using methods available on LimelightResults.
 ```php
 $results = $limelight->parse('庭でライムを育てています。');
