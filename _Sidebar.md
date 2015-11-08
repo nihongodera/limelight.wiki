@@ -1,3 +1,5 @@
+* [Home](https://github.com/nihongodera/limelight/wiki)
+
 **Get started**
 * [[Installation]]
 * [[Laravel Support]]
