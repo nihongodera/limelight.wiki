@@ -18,7 +18,7 @@ $results = $limelight->parse('メキシコ料理ではライムを使うこと�
   - [words()](#words)
   - [readings()](#readings)
   - [pronunciations()](#pronunciations)
-  - [lemas()](#lemmas)
+  - [lemmas()](#lemmas)
   - [partsOfSpeech()](#partsOfSpeech)
 
 ###### Conversion Methods
