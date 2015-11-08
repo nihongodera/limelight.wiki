@@ -8,3 +8,8 @@
 **Usage**
 * [[LimelightResults]]
 * [[LimelightWord]]
+
+**Plugins**
+* [[Furigana]]
+* [[Romanji]]
+* [[Creating Plugins]]
