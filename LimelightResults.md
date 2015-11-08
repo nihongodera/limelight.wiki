@@ -1,5 +1,6 @@
 #### Contents
   - [General](#general)   
+  - [Method Index](#method-index)
   - [Basic Methods](#basic-methods)   
   - [Conversion Methods](#conversion-methods)   
   - [Other Methods](#other-methods)
@@ -11,6 +12,29 @@ All examples in this section will use the following text.
 ```php
 $results = $limelight->parse('メキシコ料理ではライムを使うことがよくあります。');
 ```
+
+#### Method Index
+###### Basic Methods
+  - [words()](#words)
+  - [readings()](#readings)
+  - [pronunciations()](#pronunciations)
+  - [lemas()](#lemmas)
+  - [partsOfSpeech()](#partsOfSpeech)
+
+###### Conversion Methods
+  - [toHiragana()](#toHiragana)
+  - [toKatakana()](#toKatakana)
+  - [toKatakana()](#toKatakana)
+  - [toRomanji()](#toRomanji)
+
+###### Other Methods
+  - [all()](#all)
+  - [original()](#original)
+  - [next()](#next)
+  - [findWord()](#findword)
+  - [findIndex()](#findindex)
+  - [__toString()](#__tostring)
+
 #### Basic Methods
 All methods follow the same general syntax.
 ```php
@@ -27,6 +51,7 @@ method($spaces, $divider);
 Both arguments are optional. For all methods except partsOfSpeech(), the default value of $spaces is **false**.
 ___
 
+###### words()
 Get text words.
 ```php
 echo $results->words();
@@ -34,7 +59,8 @@ echo $results->words();
 > **Output:** メキシコ料理ではライムを使うことがよくあります。  
 
 ___
-  
+
+###### readings()
 Get text readings.
 ```php
 echo $results->readings();
@@ -58,7 +84,8 @@ echo $results->readings(true, '/');
 > **Output:** メキシコ/リョウリ/デ/ハ/ライム/ヲ/ツカウ/コト/ガ/ヨク/アリマス/。 
 
 ___
-  
+
+###### pronunciations()
 Get text pronunciations. Output is similar to readings, but long vowels are indicated by 'ー'.
 ```php
 echo $results->pronunciations(true);
@@ -67,6 +94,7 @@ echo $results->pronunciations(true);
 
 ___
   
+###### lemmas()
 Get text lemmas (dictionary forms).
 ```php
 echo $results->lemmas();
@@ -74,7 +102,8 @@ echo $results->lemmas();
 > **Output:** メキシコ料理ではライムを使うことがよくある。
 
 ___
-  
+ 
+###### partsOfSpeech()
 Get text parts of speech. Spaces will appear between words by default. (Note that the method is called part**s**OfSpeech() rather than the awkward partOfSpeechs.)  
 ```php
 echo $results->partsOfSpeech(true, '|');
@@ -87,8 +116,8 @@ Conversion methods can be used before the above properties to convert items to h
 All methods take no arguments.  
 ___
 
+###### toHiragana()
 Convert text to hiragana.
-
 ```php
 echo $results->toHiragana()->readings();
 ```
@@ -96,8 +125,8 @@ echo $results->toHiragana()->readings();
 
 ___
 
+###### toKatakana()
 Convert text to katakana.
-
 ```php
 echo $results->toKatakana()->words();
 ```
@@ -105,8 +134,8 @@ echo $results->toKatakana()->words();
 
 ___
 
+###### toFurigana()
 Convert text to furigana.
-
 ```php
 echo $results->toFurigana()->words();
 ```
@@ -114,8 +143,8 @@ echo $results->toFurigana()->words();
 
 ___
 
+###### toRomanji()
 Convert text to romanji.
-
 ```php
 echo $results->toRomanji()->words();
 ```
@@ -123,13 +152,15 @@ echo $results->toRomanji()->words();
 
 #### Other Methods
 ___
+
+###### all()
 Get all LimelightWord objects in an array.
 ```php
 $results->all();
 ```
-
 ___
 
+###### original()
 Get the original text.
 ```php
 echo $results->original();
@@ -137,10 +168,12 @@ echo $results->original();
 > **Output:** メキシコ料理ではライムを使うことがよくあります。   
 
 ___
+
+###### next()
 Get the next word from the array of LimelightWord objects.
 ```php
 foreach ($results->next() as $word) {
-    echo $word->toFurigana()->lemma();
+    echo $word->toFurigana()->lemma() . "\n";
 }
 ```
 > **Output:**   
@@ -159,20 +192,21 @@ foreach ($results->next() as $word) {
 
 ___
 
+###### findWord()
 Get an individual word from the results by word.
 ```php
 $word = $results->findWord('ライム');
 ```
-
 ___
 
-Get an individual word from the rsults by index.
+###### findIndex()
+Get an individual word from the results by index.
 ```php
 $word = $results->findIndex(0);
 ```
-
 ___
 
+###### __toString()
 Print general info about results.
 ```php
 echo $results;
