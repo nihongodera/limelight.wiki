@@ -4,3 +4,6 @@
 * [[Installation]]
 * [[Laravel Support]]
 * [[Basic Usage]]
+
+**Usage**
+* [[LimelightResults]]
