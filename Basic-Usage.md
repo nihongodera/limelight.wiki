@@ -14,7 +14,7 @@ Use the parse() method on the Limelight object to parse Japanese text.
 ```php
 $results = $limelight->parse('庭でライムを育てています。');
 ```
-The returned object is an instance of Limelight\Classes\LimelightResults.
+The returned object is an instance of [Limelight\Classes\LimelightResults](https://github.com/nihongodera/limelight/wiki/LimelightResults).
 
 #### Get Results
 Get results for the entire text using methods available on LimelightResults.
@@ -42,7 +42,7 @@ echo 'Furigana: ' . $results->toFurigana()->words() . "\n";
 > Romanji: Niwa de raimu o sodateteimasu.   
 > Furigana: <ruby>庭<rt>にわ</rt></ruby>でライムを<ruby>育<rt>そだ</rt></ruby>てています。   
    
-Get individual words off the LimelightResults object by selecting them by either word or index.
+Get individual words off the LimelightResults object by selecting them by either word or index.  The returned word will be an instance of [Limelight\Classes\LimelightWord](https://github.com/nihongodera/limelight/wiki/LimelightWord).
 ```php
 $results = $limelight->parse('庭でライムを育てています。');
 
