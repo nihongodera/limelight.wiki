@@ -8,6 +8,7 @@
 **Usage**
 * [[LimelightResults]]
 * [[LimelightWord]]
+* [[Config]]
 
 **Plugins**
 * [[Furigana]]
