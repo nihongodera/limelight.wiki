@@ -1,5 +1,5 @@
 #### Contents
-  - [Initialize limelight](#initialize-limelight)
+  - [Initialize Limelight](#initialize-limelight)
   - [Parse Text](#parse-text)
   - [Get Results](#get-results)
 
