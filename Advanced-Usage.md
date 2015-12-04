@@ -52,3 +52,4 @@ echo $results->toRomanji()->words();
 > **Output:**
 > Nengappi   
    
+If kanji is passed to noParse(), it will fail and throw an InvalidInputException.
