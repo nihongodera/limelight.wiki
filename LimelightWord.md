@@ -27,7 +27,7 @@ $results = $limelight->parse('イギリス人のことを 「ライム野郎 （
   - [toHiragana()](#toHiragana)
   - [toKatakana()](#toKatakana)
   - [toKatakana()](#toKatakana)
-  - [toRomanji()](#toRomanji)
+  - [toRomaji()](#toRomaji)
 
 ###### Other Methods
   - [__toString()](#__tostring)
@@ -136,7 +136,7 @@ print_r($word->rawMecab());
 > )  
 
 #### Conversion Methods
-Conversion methods can be used before the above properties to convert items to hiragana, katakana, furigana, or romanji.  Furigana and romanji conversion is performed by plugins. These plugins are activated by default, but if they have been deleted or un-registered in config.php, the conversion will fail.  
+Conversion methods can be used before the above properties to convert items to hiragana, katakana, furigana, or romaji.  Furigana and romaji conversion is performed by plugins. These plugins are activated by default, but if they have been deleted or un-registered in config.php, the conversion will fail.  
    
 All methods take no arguments.  
 ___
@@ -174,12 +174,12 @@ echo $word->toFurigana()->word();
 
 ___
 
-###### toRomanji()
-Convert text to romanji.
+###### toRomaji()
+Convert text to romaji.
 ```php
 $word = $results->findIndex(0);
 
-echo $word->toRomanji()->word();
+echo $word->toRomaji()->word();
 ```
 > **Output:** Igirisujin
 
