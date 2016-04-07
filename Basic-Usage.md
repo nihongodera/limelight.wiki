@@ -28,7 +28,7 @@ echo 'Lemmas: ' . $results->lemmas() . "\n";
 echo 'Parts of speech: ' . $results->partsOfSpeech() . "\n";
 echo 'Hiragana: ' . $results->toHiragana()->words() . "\n";
 echo 'Katakana: ' . $results->toKatakana()->words() . "\n";
-echo 'Romanji: ' . $results->toRomanji()->words() . "\n";
+echo 'Romaji: ' . $results->toRomaji()->words() . "\n";
 echo 'Furigana: ' . $results->toFurigana()->words() . "\n";
 ```
 > **Output:**    
@@ -39,7 +39,7 @@ echo 'Furigana: ' . $results->toFurigana()->words() . "\n";
 > Parts of speech: noun postposition noun postposition verb symbol   
 > Hiragana: にわでらいむをそだてています。   
 > Katakana: ニワデライムヲソダテテイマス。  
-> Romanji: Niwa de raimu o sodateteimasu.   
+> Romaji: Niwa de raimu o sodateteimasu.   
 > Furigana: <ruby>庭<rt>にわ</rt></ruby>でライムを<ruby>育<rt>そだ</rt></ruby>てています。   
    
 Get individual words off the LimelightResults object by selecting them by either word or index.  The returned word will be an instance of [Limelight\Classes\LimelightWord](https://github.com/nihongodera/limelight/wiki/LimelightWord).
@@ -50,7 +50,7 @@ $word1 = $results->findIndex(2);
 
 $word2 = $results->findWord('庭');
 
-echo $word1->toRomanji()->word() . "\n";
+echo $word1->toRomaji()->word() . "\n";
 
 echo $word2->toFurigana()->word() . "\n";
 ```
