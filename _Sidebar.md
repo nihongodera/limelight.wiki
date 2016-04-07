@@ -13,5 +13,5 @@
 
 **Plugins**
 * [[Furigana]]
-* [[Romanji]]
+* [[Romaji]]
 * [[Creating Plugins]]
