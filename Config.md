@@ -61,7 +61,7 @@ $config->getPlugins();
 > **Return Value:**    
 > [   
 > &nbsp;&nbsp;'Furigana' => 'Limelight\Plugins\Library\Furigana\Furigana',   
-> &nbsp;&nbsp;'Romanji' => 'Limelight\Plugins\Library\Romanji\Romanji'   
+> &nbsp;&nbsp;'Romaji' => 'Limelight\Plugins\Library\Romaji\Romaji'   
 > ]   
 
 
@@ -72,15 +72,15 @@ ___
 
 ###### set()
 Set config values at runtime. set() takes three arguments, $value, $key1, and $key2. $value is the value to be set, $key1 is the first level of the multidimensional config array, and $key2 is the second level.   
-The example code will use the config settings for the Romanji plugin.
+The example code will use the config settings for the Romaji plugin.
 ```php
-'Romanji' => [
+'Romaji' => [
     'style' => 'hepburn_modified'
 ]
 ```
 To change the style from 'hepburn_modified' to 'hepburn_traditional':
 ```php
-$config->set('hepburn_traditional', 'Romanji', 'style');
+$config->set('hepburn_traditional', 'Romaji', 'style');
 ```
 
 ___
@@ -96,7 +96,7 @@ ___
 ###### erase()
 Unset a config entry.  erase() takes two methods, $key1 and $key2 representing layer 1 and layer 2 in the multidimensional config array.  This method mostly exists for testing purposes and could cause runtime breakages.
 ```php  
-$config->erase('Romanji', 'style');
+$config->erase('Romaji', 'style');
 ```
 
 
