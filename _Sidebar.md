@@ -2,6 +2,7 @@
 
 **Get started**
 * [[Installation]]
+* [[Install Script]]
 * [[Laravel Support]]
 * [[Basic Usage]]
 * [[Advanced Usage]]
