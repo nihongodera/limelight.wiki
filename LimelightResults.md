@@ -15,6 +15,7 @@ $results = $limelight->parse('メキシコ料理ではライムを使うこと�
 
 #### Method Index
 ###### Basic Methods
+  - [get()](#get)
   - [words()](#words)
   - [readings()](#readings)
   - [pronunciations()](#pronunciations)
@@ -49,6 +50,15 @@ All basic methods follow the same general syntax.
 method($spaces, $divider);
 ```
 Both arguments are optional. For all methods except partsOfSpeech(), the default value of $spaces is **false**.
+___
+
+###### get()
+Get text words.
+```php
+echo $results->get();
+```
+> **Output:** メキシコ料理ではライムを使うことがよくあります。  
+
 ___
 
 ###### words()
