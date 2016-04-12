@@ -15,6 +15,7 @@ $results = $limelight->parse('イギリス人のことを 「ライム野郎 （
 
 #### Method Index
 ###### Basic Methods
+  - [get()](#get)
   - [word()](#word)
   - [reading()](#reading)
   - [pronunciation()](#pronunciation)
@@ -42,6 +43,17 @@ All basic methods follow the same general syntax.
 */
 method();
 ```
+___
+
+###### get()
+Get the word.
+```php
+$word = $results->findIndex(0);
+
+echo $word->get();
+```
+> **Output:** イギリス人
+
 ___
 
 ###### word()
