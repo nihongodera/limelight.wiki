@@ -11,6 +11,7 @@
 * [[LimelightResults]]
 * [[LimelightWord]]
 * [[Config]]
+* [[Events]]
 
 **Plugins**
 * [[Furigana]]
