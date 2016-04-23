@@ -10,6 +10,7 @@
 **Usage**
 * [[LimelightResults]]
 * [[LimelightWord]]
+* [[Collection Methods]]
 * [[Config]]
 * [[Events]]
 
