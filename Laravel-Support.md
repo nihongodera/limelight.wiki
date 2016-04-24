@@ -8,3 +8,7 @@ For the facade, register it in the array with the key 'aliases'.
 ```php
 'Limelight' => 'Limelight\Providers\Laravel\Limelight'
 ```
+Export the Limelight config file to your Laravel app /config directory using artisan.
+```
+php artisan vendor:publish --provider="Limelight\Providers\Laravel\LimelightServiceProvider"
+```
