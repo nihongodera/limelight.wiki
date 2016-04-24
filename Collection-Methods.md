@@ -588,17 +588,23 @@ $keys = $resetValues->keys()->all();
 ___
 
 ###### where()
-// description
+Filter items by the given key value pair.
 ```php
-// example
+$words = $results->where('word', 'ライム');
+
+$output = $words->pluck('word')->all();
+
+// ['ライム']
 ```
-> **Output:** // output
 
 ___
 
 ###### zip()
-// description
+Zip the collection together with one or more arrays.
 ```php
-// example
+$zipped = $results->only(0)->pluck('word')->zip(['value']);
+
+$output = $zipped->flatten()->toArray();
+
+// ['ライム', 'value']
 ```
-> **Output:** // output
