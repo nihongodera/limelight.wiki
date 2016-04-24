@@ -5,14 +5,14 @@
 * [[Install Script]]
 * [[Laravel Support]]
 * [[Basic Usage]]
-* [[Advanced Usage]]
 
 **Usage**
-* [[LimelightResults]]
 * [[LimelightWord]]
+* [[LimelightResults]]
 * [[Collection Methods]]
 * [[Config]]
 * [[Events]]
+* [[Advanced Usage]]
 
 **Plugins**
 * [[Furigana]]
