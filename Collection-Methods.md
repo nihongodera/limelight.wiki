@@ -505,47 +505,85 @@ $output = $firstTwo->pluck('word')->all();
 ___
 
 ###### toArray()
-// description
+Get the collection of items as a plain array.
 ```php
-// example
+$array = $results->toArray();
+
+// Array of all collection items
+// Nested objects also in array form
 ```
-> **Output:** // output
 
 ___
 
 ###### toJson()
-// description
+Get the collection of items as JSON.
 ```php
-// example
+$json = $results->toJson();
+
+// Collection items as JSON string
 ```
-> **Output:** // output
 
 ___
 
 ###### transform()
-// description
+Transform each item in the collection using a callback.
 ```php
-// example
+$results->transform(function ($item, $key) {
+    return $item->word;
+});
+
+$output = $results->all();
+
+// ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。']
 ```
-> **Output:** // output
 
 ___
 
 ###### unique()
-// description
+Return only unique items from the collection array.
 ```php
-// example
+$copy = $results;
+
+$merged = $results->merge($copy);
+
+$doubleOutput = $merged->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。', 'ライム', 'を', 'かじる', 'の', 'は', '無謀', '。']
+
+$unique = $merged->unique();
+
+$uniqueOutput = $unique->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。']
 ```
-> **Output:** // output
+A callback may also be used to determine uniqueness.
+```php
+$unique = $results->unique(function ($item) {
+    return $item->partOfSpeech;
+});
+
+$output = $unique->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる', '。']
+```
 
 ___
 
 ###### values()
-// description
+Reset the keys on the underlying array if keys are numeric.
 ```php
-// example
+$results->forget([0, 2, 4]);
+
+$keys = $results->keys()->all();
+
+// [1, 3, 5, 6]
+
+$resetValues = $results->values();
+
+$keys = $resetValues->keys()->all();
+
+// [0, 1, 2, 3]
 ```
-> **Output:** // output
 
 ___
 
