@@ -66,11 +66,13 @@ Break the collection of words into smaller collections of given size.
 ```php
 $chunks = $results->chunk(3);
 
+$output = [];
+
 foreach($chunks as $chunk) {
-    $chunk->pluck('word')->all();
+    $output[] = $chunk->pluck('word')->all();
 }
 
-// ['ライム', 'を', 'かじる'], ['の', 'は', '無謀'], ['。']
+// [['ライム', 'を', 'かじる'], ['の', 'は', '無謀'], ['。']]
 ```
 
 ___
@@ -78,7 +80,7 @@ ___
 ###### count()
 Return the number items in the collection.
 ```php
-$count = $result->count();
+$output = $result->count();
 
 // 7
 ```
@@ -92,7 +94,7 @@ $results2 = $limelight->parse('をかじるのは無謀。');
 
 $difference = $results->diff($results2);
 
-$difference->pluck('word')->all();
+$output = $difference->pluck('word')->all();
 
 // ['ライム']
 ```
@@ -104,7 +106,7 @@ Create a new collection consisting of every n-th element.
 ```php
 $everyThird = $results->every(3);
 
-$everyThird->pluck('word')->all();
+$output = $everyThird->pluck('word')->all();
 
 // ['ライム', 'の', '。']
 ```
@@ -112,7 +114,7 @@ Pass an optional offset as the second argument.
 ```php
 $everySecond = $results->every(2, 1);
 
-$everySecond->pluck('word')->all();
+$output = $everySecond->pluck('word')->all();
 
 // ['を', 'の', '無謀']
 ```
@@ -124,7 +126,7 @@ Get all items except for those with the specified keys.
 ```php
 $exceptFirst = $results->except(0);
 
-$exceptFirst->pluck('word')->all();
+$output = $exceptFirst->pluck('word')->all();
 
 // ['を', 'かじる', 'の', 'は', '無謀', '。']
 ```
@@ -132,7 +134,7 @@ An array of keys may also be passed.
 ```php
 $allButLast = $results->except([0, 1, 2, 3, 4, 5]);
 
-$allButLast->pluck('word')->all();
+$output = $allButLast->pluck('word')->all();
 
 // ['。']
 ```
@@ -146,7 +148,7 @@ $filtered = $results->filter(function ($item, $key) {
     return $item->word !== 'ライム';
 });
 
-$filtered->pluck('word')->all();
+$output = $filtered->pluck('word')->all();
 
 // ['を', 'かじる', 'の', 'は', '無謀', '。']
 ```
@@ -154,13 +156,13 @@ Passing no argument removes any empty collection items.
 ```php
 $messy = $results->push([])->push([]);
 
-$messy->pluck('word')->all();
+$messyOutput = $messy->pluck('word')->all();
 
 // ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。', NULL, NULL]
 
 $filtered = $messy->filter();
 
-$filtered->pluck('word')->all();
+$filteredOutput = $filtered->pluck('word')->all();
 
 // ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。']
 ```
@@ -204,7 +206,7 @@ Remove an item from the collection by key.
 ```php
 $noThird = $results->forget(2);
 
-$noThird->pluck('word')->all();
+$output = $noThird->pluck('word')->all();
 
 // ['ライム', 'を', 'の', 'は', '無謀', '。']
 ```
@@ -212,173 +214,293 @@ $noThird->pluck('word')->all();
 ___
 
 ###### groupBy()
-// description
+Group the collection by a field.
 ```php
-// example
+$grouped = $results->groupBy('partOfSpeech');
+
+$output = [];
+
+foreach ($grouped as $key => $group) {
+    $output[$key] = $group->pluck('word')->all();
+}
+
+// [
+//     'noun' => ['ライム', 'の', '無謀'],
+//     'postposition' => ['を', 'は'],
+//     'verb' => ['かじる'],
+//     'symbol => ['。']
+// ]
 ```
-> **Output:** // output
+A callback may also be passed.
+```php
+$grouped = $results->groupBy(function ($item, $key) {
+    return mb_strlen($item->word);
+});
+
+$output = [];
+
+foreach ($grouped as $key => $group) {
+   $output[$key] = $group->pluck('word')->all();
+}
+
+// [
+//     '1' => ['を', 'の', 'は', '。'],
+//     '2' => ['無謀'],
+//     '3' => ['ライム', 'かじる']
+// ]
+```
 
 ___
 
 ###### implode()
-// description
+Concatenate values of a given key as a string.
 ```php
-// example
+$output = $results->implode('reading');
+
+// 'ライムヲカジルノハムボウ。'
 ```
-> **Output:** // output
 
 ___
 
 ###### intersect()
-// description
+Intersect the collection with the given items.
 ```php
-// example
+$missingThree = $results->except([0, 1, 2]);
+
+$intersected = $results->intersect($missingThree);
+
+$output = $missingThree->pluck('word')->all();
+
+// ['の', 'は', '無謀', '。']
 ```
-> **Output:** // output
 
 ___
 
 ###### isEmpty()
-// description
+Determine if the collection is empty or not.
 ```php
-// example
+$results->isEmpty();
+
+// false
 ```
-> **Output:** // output
 
 ___
 
 ###### keys()
-// description
+Get the keys of the collection items.
 ```php
-// example
+$keys = $results->keys()->all();
+
+// [0, 1, 2, 3, 4, 5, 6]
 ```
-> **Output:** // output
 
 ___
 
 ###### last()
-// description
+Get the last item from the collection.
 ```php
-// example
+$last = $results->last();
+
+// Last LimelightWord object in collection
 ```
-> **Output:** // output
+When passed a function containing a truth test, the last item that passes the test will be returned.
+```php
+$last = $results->last(function ($item, $key) {
+    return $item->partOfSpeech === 'noun';
+});
+
+// Last LimelightWord object in collection that is a noun
+```
 
 ___
 
 ###### map()
-// description
+Run a map over each of the items.
 ```php
-// example
+$output = $results->map(function ($item, $key) {
+    return $item->word;
+})->all();
+
+// ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。']
 ```
-> **Output:** // output
 
 ___
 
 ###### merge()
-// description
+Merge the collection with the given items.
 ```php
-// example
+$resultsCopy = $results;
+
+$merged = $results->merge($resultsCopy);
+
+$output = $merged->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。', 'ライム', 'を', 'かじる', 'の', 'は', '無謀', '。']
 ```
-> **Output:** // output
 
 ___
 
 ###### only()
-// description
+Get the items with the specified keys.
 ```php
-// example
+$onlyFirstTwo = $results->only([0, 1]);
+
+$output = $onlyFirstTwo->pluck('word')->all();
+
+// ['ライム', 'を']
 ```
-> **Output:** // output
 
 ___
 
 ###### pluck()
-// description
+Get the values of a given key.
 ```php
-// example
+$output = $results->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。']
 ```
-> **Output:** // output
 
 ___
 
 ###### pop()
-// description
+Get and remove the last item from the collection.
 ```php
-// example
+$last = $results->pop();
+
+// Last LimelightWord object in collection
 ```
-> **Output:** // output
 
 ___
 
 ###### prepend()
-// description
+Push an item onto the beginning of the collection.
 ```php
-// example
+$first = $results->first();
+
+$doubleFirst = $results->prepend($first);
+
+$output = $doubleFirst->pluck('word')->all();
+
+// ['ライム', 'ライム', 'を', 'かじる', 'の', 'は', '無謀', '。']
 ```
-> **Output:** // output
 
 ___
 
 ###### pull()
-// description
+Get and remove an item from the collection by key.
 ```php
-// example
+$second = $results->pull(1);
+
+// Second LimelightWord object in collection
 ```
-> **Output:** // output
 
 ___
 
 ###### push()
-// description
+Push an item onto the end of the collection.
 ```php
-// example
+$last = $results->last();
+
+$doubleLast = $results->push($last);
+
+$output = $doubleLast->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる', 'の', 'は', '無謀', '。', '。']
 ```
-> **Output:** // output
 
 ___
 
 ###### reject()
-// description
+Create a collection of all elements that do not pass a given truth test.
 ```php
-// example
+$onlyVerbs = $results->reject(function ($value, $key) {
+    return $value->partOfSpeech !== 'verb';
+});
+
+$output = $onlyVerbs->pluck('word')->all();
+
+// ['かじる']
 ```
-> **Output:** // output
 
 ___
 
 ###### shift()
-// description
+Get and remove the first item from the collection.
 ```php
-// example
+$last = $results->shift();
+
+// Last LimelightWord object in collection
 ```
-> **Output:** // output
 
 ___
 
 ###### slice()
-// description
+Slice the collection array.
 ```php
-// example
+$sliced = $results->slice(3);
+
+$output = $sliced->pluck('word')->all();
+
+// ['の', 'は', '無謀', '。']
 ```
-> **Output:** // output
+Pass an optional second parameter to limit the size of the slice.
+```php
+$sliced = $results->slice(3, 1);
+
+$output = $sliced->pluck('word')->all();
+
+// ['の']
+```
 
 ___
 
 ###### splice()
-// description
+Splice a portion of the collection array.
 ```php
-// example
+$results->splice(3);
+
+$output = $results->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる']
 ```
-> **Output:** // output
+Pass an optional second parameter to limit the size of the slice.
+```php
+$results->splice(3, 3);
+
+$output = $results->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる', '。']
+```
+Pass a replacement for the spliced portion as the third argument.
+```php
+$first = $results->only(0);
+
+$results->splice(3, 4, $first->all());
+
+$output = $results->pluck('word')->all();
+
+// ['ライム', 'を', 'かじる', 'ライム']
+```
 
 ___
 
 ###### take()
-// description
+Take the first n number of items using a positive number.
 ```php
-// example
+$firstTwo = $results->take(2);
+
+$output = $firstTwo->pluck('word')->all();
+
+// ['ライム', 'を']
 ```
-> **Output:** // output
+Take the last n number of items using a negative number.
+```php
+$firstTwo = $results->take(-2);
+
+$output = $firstTwo->pluck('word')->all();
+
+// ['無謀', '。']
+```
 
 ___
 
