@@ -42,3 +42,4 @@ If your MeCab installation requires a dictionary directory to initialize, set it
     ]
 ]
 ```
+For use in Laravel, see the [Laravel support](https://github.com/nihongodera/limelight/wiki/Laravel-Support) page.
