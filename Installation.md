@@ -5,7 +5,7 @@
   - [Install Limelight](#install-limelight)
 
 #### Ubuntu Script
-For Ubuntu users (and likely all Debian based systems), use the script included in this repo.  Details can be found [here](https://github.com/nihongodera/limelight/wiki/Install-Script).
+For Ubuntu users (and likely all Debian based systems), use the script included in this repo to install MeCab and php-mecab.  Script details can be found [here](https://github.com/nihongodera/limelight/wiki/Install-Script). Once the dependencies are installed, [install Limelight](#install-limelight).
 
 #### Install Mecab
 Before using Limelight, you must install MeCab and its dictionary files.  Linux users can find MeCab in their distributions repositories.  
