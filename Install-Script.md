@@ -25,4 +25,4 @@ The script will first download and install the following from your distro's repo
   - build-essential
   - php5-dev
 
-It will then download a fork of the package [rsky/php-mecab](https://github.com/rsky/php-mecab) and save it in your current directory. The downloaded package will be unzipped and built then added to the list of php extensions on your system. Before closing, the downloaded files will be deleted.
+It will then download a fork of the package [rsky/php-mecab](https://github.com/rsky/php-mecab) and save it in your current directory. The downloaded package will be unzipped, built, and then added to the list of php extensions on your system. Before closing, the downloaded files will be deleted.
