@@ -1,9 +1,7 @@
 #### Contents
   - [General](#general)   
   - [Method Index](#method-index)
-  - [Basic Methods](#basic-methods)   
-  - [Conversion Methods](#conversion-methods)   
-  - [Other Methods](#other-methods)
+  - [Methods](#methods) 
 
 #### General
 LimelightWord objects contain all information gained from the Limelight parse() method. Each LimelightWord object holds information for exactly one word. Unlike LimelightResults methods which are plural, LimelightWord methods are all singular.
@@ -14,7 +12,9 @@ $results = $limelight->parse('イギリス人のことを 「ライム野郎 （
 ```
 
 #### Method Index
-###### Basic Methods
+  - [toArray()](#toArray)
+  - [toJson()](#toJson)
+  - [convert()](#convert)
   - [get()](#get)
   - [word()](#word)
   - [reading()](#reading)
@@ -23,58 +23,54 @@ $results = $limelight->parse('イギリス人のことを 「ライム野郎 （
   - [partOfSpeech()](#partOfSpeech)
   - [grammar()](#grammar)
   - [rawMecab()](#rawmecab)
+  - [parsed()](#parsed)
+  - [plugin()](#plugin)
+  - [romaji()](#romaji)
+  - [furigana()](#furigana)
+  - [toHiragana()](#tohiragana)
+  - [toKatakana()](#tokatakana)
+  - [parseLemma()](#parselemma)
 
-###### Conversion Methods
-  - [toHiragana()](#toHiragana)
-  - [toKatakana()](#toKatakana)
-  - [toKatakana()](#toKatakana)
-  - [toRomaji()](#toRomaji)
+#### Methods
+###### toArray()
+// TODO
 
-###### Other Methods
-  - [__toString()](#__tostring)
-
-#### Basic Methods
-All basic methods follow the same general syntax.
-```php
-/**
- * Get property.
- *
- * @return string/array
-*/
-method();
-```
 ___
+
 
 ###### get()
 Get the word.
 ```php
-$word = $results->findIndex(0);
+$word = $results->pull(0);
 
-echo $word->get();
+$output = $word->get();
+
+// イギリス人
 ```
-> **Output:** イギリス人
 
 ___
 
 ###### word()
 Get the word.
 ```php
-$word = $results->findIndex(0);
+$word = $results->pull(0);
 
-echo $word->word();
+$output = $word->word();
+
+// イギリス人
 ```
-> **Output:** イギリス人
 
 ___
 
 ###### reading()
 Get the word's reading.
 ```php
-$word = $results->findIndex(6);
+$word = $results->pull(6);
 
-echo $word->reading();
-```
-> **Output:** ヤロウ   
+$output = $word->reading();
+
+// ヤロウ
+```  
 
 ___
 
