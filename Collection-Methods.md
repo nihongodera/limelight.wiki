@@ -14,6 +14,7 @@ $results = $limelight->parse('ライムをかじるのは無謀。');
 #### Method Index
   - [all()](#all)
   - [chunk()](#chunk)
+  - [convert()](#convert)
   - [count()](#count)
   - [diff()](#diff)
   - [every()](#every)
@@ -74,6 +75,7 @@ foreach($chunks as $chunk) {
 
 // [['ライム', 'を', 'かじる'], ['の', 'は', '無謀'], ['。']]
 ```
+
 
 ___
 
