@@ -76,6 +76,23 @@ foreach($chunks as $chunk) {
 // [['ライム', 'を', 'かじる'], ['の', 'は', '無謀'], ['。']]
 ```
 
+___
+
+###### convert()
+Convert the collection items to hiragana or katakana.
+```php
+$hiragana = $results->convert('hiragana');
+
+$hiraganaOutput = $hiragana->pluck('reading')->all();
+
+// ['らいむ', 'を', 'かじる', 'の', 'は', 'むぼう', '。']
+
+$katakana = $hiragana->convert('katakana');
+
+$katakanaOutput = $katakana->pluck('reading')->all();
+
+// ['ライム', 'ヲ', 'カジル', 'ノ', 'ハ', 'ムボウ', '。']
+```
 
 ___
 
