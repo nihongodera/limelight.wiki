@@ -1,15 +1,13 @@
 #### Contents
-  - [Initialize Limelight](#initialize-limelight)
   - [Parse Text](#parse-text)
   - [Get Results](#get-results)
 
-#### Initialize Limelight
+#### Parse Text
 Make a new instance of Limelight\Limelight.  Limelight takes no arguments.
 ```php
 $limelight = new Limelight();
 ```
 
-#### Parse Text
 Use the parse() method on the Limelight object to parse Japanese text.
 ```php
 $results = $limelight->parse('庭でライムを育てています。');
@@ -17,19 +15,19 @@ $results = $limelight->parse('庭でライムを育てています。');
 The returned object is an instance of [Limelight\Classes\LimelightResults](https://github.com/nihongodera/limelight/wiki/LimelightResults).
 
 #### Get Results
-Get results for the entire text using methods available on LimelightResults.
+Get results for the entire text using methods available on [LimelightResults](https://github.com/nihongodera/limelight/wiki/LimelightResults).
 ```php
 $results = $limelight->parse('庭でライムを育てています。');
 
-echo 'Words: ' . $results->words() . "\n";
-echo 'Readings: ' . $results->readings() . "\n";
-echo 'Pronunciations: ' . $results->pronunciations() . "\n";
-echo 'Lemmas: ' . $results->lemmas() . "\n";
-echo 'Parts of speech: ' . $results->partsOfSpeech() . "\n";
-echo 'Hiragana: ' . $results->toHiragana()->words() . "\n";
-echo 'Katakana: ' . $results->toKatakana()->words() . "\n";
-echo 'Romaji: ' . $results->toRomaji()->words() . "\n";
-echo 'Furigana: ' . $results->toFurigana()->words() . "\n";
+echo 'Words: ' . $results->string('word') . "\n";
+echo 'Readings: ' . $results->string('reading') . "\n";
+echo 'Pronunciations: ' . $results->string('pronunciation') . "\n";
+echo 'Lemmas: ' . $results->string('lemma') . "\n";
+echo 'Parts of speech: ' . $results->string('partOfSpeech') . "\n";
+echo 'Hiragana: ' . $results->toHiragana()->string('word') . "\n";
+echo 'Katakana: ' . $results->toKatakana()->string('word') . "\n";
+echo 'Romaji: ' . $results->string('romaji', ' ') . "\n";
+echo 'Furigana: ' . $results->string('furigana') . "\n";
 ```
 > **Output:**    
 > Words: 庭でライムを育てています。   
@@ -39,32 +37,34 @@ echo 'Furigana: ' . $results->toFurigana()->words() . "\n";
 > Parts of speech: noun postposition noun postposition verb symbol   
 > Hiragana: にわでらいむをそだてています。   
 > Katakana: ニワデライムヲソダテテイマス。  
-> Romaji: Niwa de raimu o sodateteimasu.   
-> Furigana: <ruby>庭<rt>にわ</rt></ruby>でライムを<ruby>育<rt>そだ</rt></ruby>てています。   
-   
-Get individual words off the LimelightResults object by selecting them by either word or index.  The returned word will be an instance of [Limelight\Classes\LimelightWord](https://github.com/nihongodera/limelight/wiki/LimelightWord).
+> Romaji: niwa de raimu o sodateteimasu.   
+> Furigana: <ruby><rb>庭</rb><rp>(</rp><rt>にわ</rt><rp>)</rp></ruby>でライムを<ruby><rb>育</rb><rp>(</rp><rt>そだ</rt><rp>)</rp></ruby>てています。   
+       
+Alter the collection of words however you like using the library of [collection methods](https://github.com/nihongodera/limelight/wiki/Collection-Methods).
+     
+Get individual words off the LimelightResults object by using one of several applicable [collection methods](https://github.com/nihongodera/limelight/wiki/Collection-Methods). Use methods available on the returned [LimelightWord](https://github.com/nihongodera/limelight/wiki/LimelightWord) object.
 ```php
 $results = $limelight->parse('庭でライムを育てています。');
 
-$word1 = $results->findIndex(2);
+$word1 = $results->pull(2);
 
-$word2 = $results->findWord('庭');
+$word2 = $results->where('word', '庭');
 
-echo $word1->toRomaji()->word() . "\n";
+echo $word1->string('romaji') . "\n";
 
-echo $word2->toFurigana()->word() . "\n";
+echo $word2->string('furigana') . "\n";
 ```
 > **Output:**  
 > raimu   
 > <ruby>庭<rt>にわ</rt></ruby>   
    
-Notice that methods on the LimelightResults object and the LimelightWord object follow the same conventions, but LimelightResults methods are plural (word**s**()) while LimelightWord methods are singular (word()).
+Methods on the LimelightResults object and the LimelightWord object follow the same conventions, but LimelightResults methods are plural (word**s**()) while LimelightWord methods are singular (word()).
   
-Alternatively, loop through all the words on the LimelightResults object using the next() method.
+Alternatively, loop through all the words on the LimelightResults object.
 ```php
 $results = $limelight->parse('庭でライムを育てています。');
 
-foreach ($results->next() as $word) {
+foreach ($results as $word) {
     echo $word->word() . ' is a ' . $word->partOfSpeech() . ' read like ' . $word->reading() . "\n";
 }
 ```
