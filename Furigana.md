@@ -7,16 +7,38 @@
 Furigana makes reading Japanese easier by putting small kana letters above kanji. The Furigana plugin builds furigana for each word made by Limelight.  By default, furigana is made using the HTML5 ruby tag.  However, for users who wish to do something different, tags can be configured in config.php.
 
 #### Usage
-Furigana can be accessed for the entire text using the the LimelightResults object and furigana for individual words can be retrieved from the LimelightWord object.  Both objects use the toFurigana() method to access furigana.  
+Furigana can be accessed for the entire text using the the LimelightResults object and furigana for individual words can be retrieved from the LimelightWord object.  Both objects use the furigana() method to access furigana.  
 
 ___
-Get furigana for the entire text using the toFurigana() method.
+
+Get furigana as an array for the entire text using the furigana() method.
 ```php
 $results = $limelight->parse('ライムは、柑橘類の一種です。');
 
-echo $results->toFurigana()->words();
+echo $results->furigana()->all();
+
+// [
+//  'ライム',
+//  'は',
+//  '、',
+//  '<ruby><rb>柑橘類</rb><rp>(</rp><rt>かんきつるい</rt><rp>)</rp></ruby>',
+//  'の',
+//  '<ruby><rb>一</rb><rp>(</rp><rt>いち</rt><rp>)</rp></ruby>',
+//  '<ruby><rb>種</rb><rp>(</rp><rt>しゅ</rt><rp>)</rp></ruby>',
+//  'です',
+//  '。'
 ```
-> **Output:** ライムは、<ruby>柑橘類<rt>かんきつるい</rt></ruby>の<ruby>一種<rt>いちしゅ</rt></ruby>です。
+
+___
+
+Get a furigana string using the string() method.
+```php
+$furigana = $results->string('furigana');
+
+// 'ライムは、<ruby><rb>柑橘類</rb><rp>(</rp><rt>かんきつるい</rt><rp>)</rp></ruby>の<ruby><rb>一</rb><rp>(</rp><rt>いち</rt><rp>)</rp></ruby><ruby><rb>種</rb><rp>(</rp><rt>しゅ</rt><rp>)</rp></ruby>です。'
+```
+Which looks like this in the browser:
+> ライムは、<ruby><rb>柑橘類</rb><rp>(</rp><rt>かんきつるい</rt><rp>)</rp></ruby>の<ruby><rb>一</rb><rp>(</rp><rt>いち</rt><rp>)</rp></ruby><ruby><rb>種</rb><rp>(</rp><rt>しゅ</rt><rp>)</rp></ruby>です。
   
 ___
 
@@ -24,11 +46,12 @@ Get furigana for a single word.
 ```php
 $results = $limelight->parse('ライムは、柑橘類の一種です。');
 
-$word = $results->findIndex(3);
+$furigana = $results->pull(3)->furigana();
 
-echo $word->toFurigana()->word();
+// '<ruby><rb>柑橘類</rb><rp>(</rp><rt>かんきつるい</rt><rp>)</rp></ruby>'
 ```
-> **Output:** <ruby>柑橘類<rt>かんきつるい</rt></ruby>
+In the browser:
+> <ruby><rb>柑橘類</rb><rp>(</rp><rt>かんきつるい</rt><rp>)</rp></ruby>
 
 #### Configuration
 The furigana plugin uses HTML5 ruby wrappers to generate furigana. However, if you wish to use your own implementation, wrappers can be configured in the config.php file.  
