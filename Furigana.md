@@ -11,7 +11,7 @@ Furigana can be accessed for the entire text using the the LimelightResults obje
 
 ___
 
-Get furigana as an array for the entire text using the furigana() method.
+Get furigana as an array for the entire text using the [furigana()](https://github.com/nihongodera/limelight/wiki/LimelightResults#furigana) method.
 ```php
 $results = $limelight->parse('ライムは、柑橘類の一種です。');
 
@@ -31,7 +31,7 @@ echo $results->furigana()->all();
 
 ___
 
-Get a furigana string using the string() method.
+Get a furigana string using the [string()](https://github.com/nihongodera/limelight/wiki/LimelightResults#string) method.
 ```php
 $furigana = $results->string('furigana');
 
@@ -42,7 +42,7 @@ Which looks like this in the browser:
   
 ___
 
-Get furigana for a single word.
+Get furigana for a single word with the [furigana()](https://github.com/nihongodera/limelight/wiki/LimelightWord#furigana) method.
 ```php
 $results = $limelight->parse('ライムは、柑橘類の一種です。');
 
