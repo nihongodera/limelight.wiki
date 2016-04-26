@@ -16,7 +16,7 @@ Raw MeCab output:
 がっ    動詞,接尾,*,*,五段・ラ行,連用タ接続,がる,ガッ,ガッ
 ぴ      名詞,一般,*,*,*,*,*
 ```
-This creates several problems for the plugins, notably the romanji plugin.  To get around this, the noParse() method exists on the Limelight object.  noParse() runs the raw input through the plugins without first sending the data through MeCab.
+This creates several problems for the plugins, notably the romaji plugin.  To get around this, the noParse() method exists on the Limelight object.  noParse() runs the raw input through the plugins without first sending the data through MeCab.
 ```
 $results = $limelight->noParse('かな');
 ```
@@ -27,10 +27,10 @@ Here we use the parse() method with the proper kanji word:
 ```
 $results = $limelight->parse('年月日');
 
-echo $results->toRomanji()->words();
+echo $results->string('romaji');
 ```
 > **Output:**  
-> Nengappi   
+> nengappi   
 
 No problems there.
    
@@ -38,18 +38,18 @@ Now, with the kana version of the word using the parse() method:
 ```
 $results = $limelight->parse('ねんがっぴ');
 
-echo $results->toRomanji()->words();
+echo $results->string('romaji');
 ```
 > **Output:**    
-> Nenga   
+> nenga   
    
-Because of the way MeCab handles the unknown kana word, the the complete romanji can not be resolved properly.  However, if we pass the kana to the noparse() method, this problem is avoided:
+Because of the way MeCab handles the unknown kana word, the the complete romaji can not be resolved properly.  However, if we pass the kana to the noparse() method, this problem is avoided:
 ```
 $results = $limelight->noParse('ねんがっぴ');
 
-echo $results->toRomanji()->words();
+echo $results->string('romaji');
 ```
 > **Output:**
-> Nengappi   
+> nengappi   
    
 If kanji is passed to noParse(), it will fail and throw an InvalidInputException.
