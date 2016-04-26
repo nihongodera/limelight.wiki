@@ -33,7 +33,20 @@ $results = $limelight->parse('イギリス人のことを 「ライム野郎 （
 
 #### Methods
 ###### convert()
-// TODO
+Convert word properties to hiragana or katakana.
+```php
+$word = $results->pull(0);
+
+$katakanaOutput = $word->word();
+
+// 'イギリス人'
+
+$coverted = $word->convert('hiragana');
+
+$hiraganaOutput = $word->convert('hiragana')->word();
+
+// 'いぎりす人'
+```
 
 ___
 
@@ -67,6 +80,8 @@ Get any grammar notes for the word. Most words do not yet have grammar notes.
 $word = $results->pull(0);
 
 $output = $word->grammar();
+
+// Grammar, if any
 ```
 
 ___
@@ -84,12 +99,26 @@ $output = $word->lemma();
 ___
 
 ###### parsed()
-// TODO
+Returns true if word was successfully parsed, false if it was not. Occasionally, words are not able to be parsed by MeCab either because they are rare, slang, or written in uncommon way (e.g. kana instead of kanji).
+```php
+$word = $results->pull(0);
+
+$output = $word->parsed();
+
+// true
+```
 
 ___
 
 ###### parseLemma()
-// TODO
+Parse the lemma with Limelight to get lemma readings, furigana, romaji etc. Returns a LimelightWord instance.
+```php
+$word = $results->pull(12);
+
+$output = $word->parseLemma()->reading();
+
+// 'ヨブ'
+```
 
 ___
 
@@ -106,7 +135,14 @@ $output = $word->partOfSpeech();
 ___
 
 ###### plugin()
-// TODO
+Get plugin data by plugin name.
+```php
+$word = $results->pull(6);
+
+$output = $word->plugin('romaji');
+
+// 'yarō'
+```
 
 ___
 
@@ -130,18 +166,18 @@ $word = $results->pull(5);
 $output = $word->rawMecab();
  
 // [
-//   [0] => [   
-//     ['type'] => 'parsed', 
-//     ['literal'] => 'ライム',  
-//     ['partOfSpeech1'] => 'meishi',
-//     ['partOfSpeech2'] => '一般',  
-//     ['partOfSpeech3'] => '*',  
-//     ['partOfSpeech4'] => '*',  
-//     ['inflectionType'] => '*',  
-//     ['inflectionForm'] => '*',  
-//     ['lemma'] => 'ライム',  
-//     ['reading'] => 'ライム',  
-//     ['pronunciation'] => 'ライム'  
+//   0 => [   
+//     'type' => 'parsed', 
+//     'literal' => 'ライム',  
+//     'partOfSpeech1' => 'meishi',
+//     'partOfSpeech2' => '一般',  
+//     'partOfSpeech3' => '*',  
+//     'partOfSpeech4' => '*',  
+//     'inflectionType' => '*',  
+//     'inflectionForm' => '*',  
+//     'lemma' => 'ライム',  
+//     'reading' => 'ライム',  
+//     'pronunciation' => 'ライム'  
 //   ]  
 // ] 
 ``` 
@@ -174,7 +210,41 @@ $output = $word->romaji();
 ___
 
 ###### toArray()
-// TODO
+Get the objects public properties as an array.
+```php
+$word = $results->pull(6);
+
+$output = $word->toArray();
+
+// [
+//   'rawMecab' => [
+//     0 => [
+//       'type => 'parsed',
+//       'literal' => '野郎',
+//       'partOfSpeech1' => 'meishi',
+//       'partOfSpeech2' => '一般',
+//       'partOfSpeech3' => '*',
+//       'partOfSpeech4' => '*',
+//       'inflectionType' => '*',
+//       'inflectionForm' => '*',
+//       'lemma' => '野郎',
+//       'reading' => 'ヤロウ',
+//       'pronunciation' => 'ヤロー'
+//     ]
+//   ],
+//   'word' => '野郎',
+//   'lemma' => '野郎',
+//   'reading' => 'ヤロウ',
+//   'pronunciation' => 'ヤロー',
+//   'partOfSpeech' => 'noun',
+//   'grammar' => 'NULL',
+//   'parsed' => true,
+//   'pluginData' => [
+//     'Furigana' => '<ruby><rb>野郎</rb><rp>(</rp><rt>やろう</rt><rp>)</rp></ruby>',
+//     'Romaji' => 'yarō'
+//   ]
+// ]
+```
 
 ___
 
@@ -191,7 +261,14 @@ $output = $word->toHiragana()->reading();
 ___
 
 ###### toJson()
-// TODO
+Convert the object to its JSON representation.
+```php
+$word = $results->pull(1);
+
+$output = $word->toJson();
+
+// '{"rawMecab":[{"type":"parsed","literal":"\u306e","partOfSpeech1":"joshi","partOfSpeech2":"rentaika","partOfSpeech3":"*","partOfSpeech4":"*","inflectionType":"*","inflectionForm":"*","lemma":"\u306e","reading":"\u30ce","pronunciation":"\u30ce"}],"word":"\u306e","lemma":"\u306e","reading":"\u30ce","pronunciation":"\u30ce","partOfSpeech":"postposition","grammar":null,"parsed":true,"pluginData":{"Furigana":"\u306e","Romaji":"no"}}'
+```
 
 ___
 
@@ -203,8 +280,7 @@ $word = $results->pull(12);
 $output = $word->toKatakana()->word();
 
 // '呼ビマス'
-```
-> **Output:** 呼ビマス    
+``` 
 
 ___
 
