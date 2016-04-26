@@ -13,7 +13,6 @@ $results = $limelight->parse('メキシコ料理ではライムを使うこと�
 
 #### Method Index
   - [furigana()](#furigana)
-  - [get()](#get)
   - [lemmas()](#lemmas)
   - [original()](#original)
   - [partsOfSpeech()](#partsOfSpeech)
@@ -29,29 +28,47 @@ $results = $limelight->parse('メキシコ料理ではライムを使うこと�
 
 #### Methods
 ###### furigana()
-Convert text to furigana.
+Get furigana for each word.
 ```php
-// TODO
+$furigana = $results->furigana()->all();
+
+// [
+//   'メキシコ',
+//   '<ruby><rb>料理</rb><rp>(</rp><rt>りょうり</rt><rp>)</rp></ruby>',
+//   'で',
+//   'は',
+//   'ライム',
+//   'を',
+//   '<ruby><rb>使</rb><rp>(</rp><rt>つか</rt><rp>)</rp></ruby>う',
+//   'こと',
+//   'が',
+//   'よく',
+//   'あります',
+//   '。'
+// ]
 ```    
-
-___
-
-###### get()
-Get text words.
-```php
-$output = $results->get();
-
-// TODO
-```  
 
 ___
 
 ###### lemmas()
 Get text lemmas (dictionary forms).
 ```php
-$output = $results->lemmas();
+$output = $results->lemmas()->all();
 
-// TODO
+// [
+//   'メキシコ',
+//   '料理',
+//   'で',
+//   'は',
+//   'ライム',
+//   'を',
+//   '使う',
+//   'こと',
+//   'が',
+//   'よく',
+//   'ある',
+//   '。'
+// ]
 ```
 
 ___
@@ -69,20 +86,55 @@ ___
 ###### partsOfSpeech()
 Get text parts of speech. Spaces will appear between words by default. (Note that the method is called part**s**OfSpeech() rather than the awkward partOfSpeechs.)  
 ```php
-// TODO
+$partsOfSpeech = $results->partsOfSpeech()->all();
+
+// [
+//   'proper noun',
+//   'noun',
+//   'postposition',
+//   'postposition',
+//   'noun',
+//   'postposition',
+//   'verb',
+//   'noun',
+//   'postposition',
+//   'adverb',
+//   'verb',
+//   'symbol'
+// ]
 ```
 
 ___
 
 ###### plugin()
-// TODO
+Get any plugin data stored on the LimelightResults object.
+```php
+$furigana = $results->plugin('furigana');
+
+// 'メキシコ<ruby><rb>料理</rb><rp>(</rp><rt>りょうり</rt><rp>)</rp></ruby>ではライムを<ruby><rb>使</rb><rp>(</rp><rt>つか</rt><rp>)</rp></ruby>うことがよくあります。'
+```
 
 ___
 
 ###### pronunciations()
 Get text pronunciations. Output is similar to readings, but long vowels are indicated by 'ー'.
 ```php
-// TODO
+$pronunciations = $results->pronunciations()->all();
+
+// [
+//   'メキシコ',
+//   'リョーリ',
+//   'デ',
+//   'ワ',
+//   'ライム',
+//   'ヲ',
+//   'ツカウ',
+//   'コト',
+//   'ガ',
+//   'ヨク',
+//   'アリマス',
+//   '。'
+// ]
 ```   
 
 ___
@@ -90,9 +142,22 @@ ___
 ###### readings()
 Get text readings.
 ```php
-$output = $results->readings();
+$readings = $results->readings()->all();
 
-// TODO
+// [
+//   'メキシコ',
+//   'リョウリ',
+//   'デ',
+//   'ワ',
+//   'ライム',
+//   'ヲ',
+//   'ツカウ',
+//   'コト',
+//   'ガ',
+//   'ヨク',
+//   'アリマス',
+//   '。'
+// ]
 ```   
 
 ___
@@ -100,27 +165,83 @@ ___
 ###### romaji()
 Convert text to romaji.
 ```php
-// TODO
+$romaji = $results->romaji()->all();
+
+// [
+//   'Mekishiko',
+//   'ryōri',
+//   'de',
+//   'wa',
+//   'raimu',
+//   'o',
+//   'tsukau',
+//   'koto',
+//   'ga',
+//   'yoku',
+//   'arimasu',
+//   '.'
+// ]
 ```
 
 ___
 ###### string()
-// TODO
+Get values as string.
+```php
+$string = $results->string('word');
+
+// 'メキシコ料理ではライムを使うことがよくあります。'
+```
+Pass a word divider as the second argument. If the word divider is a space, the space will not appear before symbols.
+```php
+$string = $results->string('romaji', ' ');
+
+// 'Mekishiko ryōri de wa raimu o tsukau koto ga yoku arimasu.'
+```
 
 ___
 
 ###### toHiragana()
-Convert text to hiragana.
+Convert kana in all items to hiragana.
 ```php
-// TODO
+$hiraganaReadings = $results->toHiragana()->readings()->all();
+
+// [
+//   'めきしこ',
+//   'りょうり',
+//   'で',
+//   'は',
+//   'らいむ',
+//   'を',
+//   'つかう',
+//   'こと',
+//   'が',
+//   'よく',
+//   'あります',
+//   '。'
+// ]
 ```   
 
 ___
 
 ###### toKatakana()
-Convert text to katakana.
+Convert kana in all items to hiragana.
 ```php
-// TODO
+$katakanaWords = $results->toKatakana()->words()->all();
+
+// [
+//   'メキシコ',
+//   '料理',
+//   'デ',
+//   'ワ',
+//   'ライム',
+//   'ヲ',
+//   '使ウ',
+//   'コト',
+//   'ガ',
+//   'ヨク',
+//   'アリマス',
+//   '。'
+// ]
 ```   
 
 ___
@@ -128,7 +249,20 @@ ___
 ###### words()
 Get text words.
 ```php
-$output = $results->words();
+$words = $results->words()->all();
 
-// TODO
+// [
+//   'メキシコ',
+//   '料理',
+//   'で',
+//   'は',
+//   'ライム',
+//   'を',
+//   '使う',
+//   'こと',
+//   'が',
+//   'よく',
+//   'あります',
+//   '。'
+// ]
 ``` 
