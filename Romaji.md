@@ -16,28 +16,46 @@ Example:
 Styles can be set in the [configuration](#configuration) file.
 
 #### Usage
-Romaji can be accessed for the entire text using the the LimelightResults object and romaji for individual words can be retrieved from the LimelightWord object.  Both objects use the toRomaji() method to access romaji.  
+Romaji can be accessed for the entire text using the the LimelightResults object and romaji for individual words can be retrieved from the LimelightWord object.  Both objects use the romaji() method to access romaji.  
 
 ___
-Get romaji for the entire text using the toRomaji() method.
+Get romaji for the entire text using the [romaji()](https://github.com/nihongodera/limelight/wiki/LimelightResults#romaji) method.
 ```php
 $results = $limelight->parse('ライムの果実はレモンに似ています。');
 
-echo $results->toRomaji()->words();
-```
-> **Output:** Raimu no kajitsu wa remon ni niteimasu.
-  
-___
+$romaji = $results->romaji();
 
-Get romaji for a single word.
+// [
+//   'raimu',
+//   'no',
+//   'kajitsu',
+//   'wa',
+//   'remon',
+//   'ni',
+//   'niteimasu',
+//   '.'
+```
+
+___
+Use the [string()](https://github.com/nihongodera/limelight/wiki/LimelightResults#string) method to build string of all romaji in the text.
 ```php
 $results = $limelight->parse('ライムの果実はレモンに似ています。');
 
-$word = $results->findIndex(2);
+$romaji = $results->string('romaji', ' ');
 
-echo $word->toRomaji()->word();
+// 'raimu no kajitsu wa remon ni niteimasu.'
 ```
-> **Output:** kajitsu
+
+___
+
+Get romaji for a single word with the [romaji()](https://github.com/nihongodera/limelight/wiki/LimelightWord#romaji) method.
+```php
+$results = $limelight->parse('ライムの果実はレモンに似ています。');
+
+$romaji = $results->pull(2)->romaji();
+
+// 'kajitsu'
+```
 
 #### Configuration
 By default, Modified Hepburn style is used, but this can be changed in the config.php file.   
