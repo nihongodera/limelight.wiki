@@ -43,7 +43,7 @@ echo $results->string('romaji');
 > **Output:**    
 > nenga   
    
-Because of the way MeCab handles the unknown kana word, the the complete romaji can not be resolved properly.  However, if we pass the kana to the noparse() method, this problem is avoided:
+Because of the way MeCab handles the unknown kana word, the complete romaji can not be resolved properly.  However, if we pass the kana to the noparse() method, this problem is avoided:
 ```
 $results = $limelight->noParse('ねんがっぴ');
 
