@@ -12,6 +12,7 @@ Example:
   - [Modified Hepburn](https://en.wikipedia.org/wiki/Hepburn_romanization): Shōta wa obāsan to Gunma ni itte, ippai matcha o nomimashita.
   - [Nihono-Shiki](https://en.wikipedia.org/wiki/Nihon-shiki_romanization): Syôta ha obâsan to Gunma ni itte, ippai mattya wo nomimasita.
   - [Kunrei-Shiki](https://en.wikipedia.org/wiki/Kunrei-shiki_romanization): Syôta wa obâsan to Gunma ni itte, ippai mattya o nomimasita.   
+  - [Wāpuro](https://en.wikipedia.org/wiki/W%C4%81puro_r%C5%8Dmaji): Shouta ha obaasan to Gunma ni itte, ippai maccha wo nomimashita.
 
 Styles can be set in the [configuration](#configuration) file.
 
@@ -71,3 +72,4 @@ Style values are as follows:
   - Traditional Hepburn: 'hepburn_traditional'
   - Nihon-Shiki: 'nihon_shiki'
   - Kunrei-Shiki: 'kunrei_shiki'
+  - Wāpuro: 'wapuro'
